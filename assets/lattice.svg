@@ -1,0 +1,7 @@
+<svg viewBox="0 0 84 84" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <g stroke="#ffe6a7" stroke-opacity=".17">
+  <path d="M42 0 54 12H72V30L84 42 72 54V72H54L42 84 30 72H12V54L0 42 12 30V12H30Z"/>
+  <path d="M42 20 49 27H57V35L64 42 57 49V57H49L42 64 35 57H27V49L20 42 27 35V27H35Z"/>
+  <path d="M0 0 27 27M57 57 84 84M0 84 27 57M57 27 84 0M42 0V20M0 42H20M64 42H84M42 64V84"/>
+ </g>
+</svg>

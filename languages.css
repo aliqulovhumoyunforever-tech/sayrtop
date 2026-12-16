@@ -1,0 +1,80 @@
+/* Keep the language switcher anchored to the header, with the search always visible. */
+#languages{
+ display:flex;flex-direction:column;gap:5px;width:min(355px,90vw);
+ max-height:min(506px,76dvh);overflow:hidden;padding:9px;border-radius:19px;
+}
+.lang-search{
+ display:flex;align-items:center;gap:10px;min-height:46px;flex-shrink:0;
+ padding:0 13px;background:var(--well);border:1px solid var(--line);border-radius:12px;color:var(--copy);
+}
+.lang-search:focus-within{border-color:var(--teal)}
+.lang-search input{width:100%;color:var(--ink);font-size:1rem}
+#languages .lang-search small{margin:0;white-space:nowrap;font-size:.76rem;font-variant-numeric:tabular-nums}
+#languageList{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#languages button{white-space:normal;padding:10px 13px;text-align:start;gap:12px;flex-shrink:0}
+#languages button:focus-visible{outline-offset:-3px}
+#languages .lang-code{color:var(--gray);text-transform:uppercase;font-size:.74rem;letter-spacing:.04em}
+#languages button[aria-pressed=true]::after{display:none}
+#languages button[aria-pressed=true] .lang-code{color:var(--teal)}
+#languages bdi{font-weight:600}
+#languages button small{display:block}
+#languages #langEmpty,#languages #langDownload{justify-content:center;color:var(--teal)}
+#languages #langDownload{font-size:.84rem;min-height:36px;padding:6px;background:var(--tint)}
+#lang,.brand{direction:ltr;flex-shrink:0}
+#lang{white-space:nowrap}
+html[data-world=true] #nav{margin:0;gap:clamp(10px,1.55vw,24px)}
+html[data-world=true] #nav:not(.open) a{white-space:normal;text-align:center;line-height:1.25}
+html[data-world=true] h1{font-size:clamp(4rem,6.25vw,6.8rem);line-height:1.12;letter-spacing:-.035em}
+html[data-world=true] h1 em{letter-spacing:inherit}
+html[data-world=true] :is(h1,h2,#nav a,.cardtext strong,.m-btn){overflow-wrap:anywhere}
+html[data-world=true] :is(.bottom nav,.sectionhead,#m-status,#m-status>div,.place-tools,#m-toolbar){flex-wrap:wrap}
+html[data-world=true] .bottom nav a{white-space:normal}
+html[data-world=true] #choose span{overflow:hidden;text-overflow:ellipsis;max-width:185px}
+html[data-world=true] #submit{max-width:32%;line-height:1.15;overflow-wrap:anywhere}
+html[data-world=true] .m-card .m-rate{flex-wrap:wrap}
+html[data-world=true] #m-switch button{overflow-wrap:anywhere}
+html[data-world=true] #m-cats button{white-space:normal}
+html[data-world=true] .popover button{white-space:normal}
+html[data-world=true] #options{max-width:min(290px,75vw)}
+html[dir=rtl] :is(h1,h1 em,h2,.cardtext strong){letter-spacing:normal;font-style:normal}
+html[dir=rtl] .panoramas:after{transform:scaleX(-1)}
+html[dir=rtl] #languages{right:auto;left:-10px}
+html[dir=rtl] :is(#pin,.cardface,.cardtext,.m-card,.route,.rowmain,.popover button,#total,.m-btn,.m-mini,#nav.open a){text-align:start}
+html[dir=rtl] :is(#prev,#next,#viewerPrev,#viewerNext,#m-hero button) svg{transform:scaleX(-1)}
+html[dir=rtl] :is(.field [data-icon=down],#m-hero select+svg){right:auto;left:12px}
+html[dir=rtl] :is(.field select,#m-hero select){padding-right:0;padding-left:24px}
+html[dir=rtl] .cats,html[dir=rtl] #m-hero label:nth-child(2){border-left:none;border-right:1px solid var(--line)}
+html[dir=rtl] #m-switch{margin-inline:10px 0}
+html[dir=rtl] :is(#slideNumber,.m-rate b,.sx-convert,#progress){unicode-bidi:isolate;direction:ltr}
+html[dir=rtl] .place-profile dt span{right:0;left:auto}
+html[dir=rtl] :is(.place-profile dd,.day p,.visit-tip p,.visit-note,.address span,.m-desc,#faq details p){unicode-bidi:plaintext}
+html[dir=rtl] #nav.open{left:0;right:auto}
+@media(min-width:721px){
+ html[dir=rtl] .cats,html[dir=rtl] #m-hero label:nth-child(2){padding-right:20px;padding-left:0}
+ html[dir=rtl] #choose{padding-left:20px;padding-right:0}
+ html[dir=rtl] #options{left:auto;right:0}
+ html[dir=rtl] .place-profile>div{padding-right:45px;padding-left:0}
+}
+@media(max-width:1190px) and (min-width:961px){
+ html[data-world=true] #m-account span{display:none}
+ html[data-world=true] #nav{font-size:.84rem;gap:12px}
+}
+@media(max-width:960px){
+ html[data-world=true] #nav.open{gap:0}
+ html[data-world=true] #nav.open a{white-space:normal}
+}
+@media(max-width:720px){
+ header .language{position:static}
+ html #languages,html[dir=rtl] #languages{top:100%;right:0;left:0;width:100%;max-width:100%;max-height:min(465px,calc(100dvh - 90px))}
+ html[data-world=true] h1{font-size:clamp(2.25rem,10.8vw,4.4rem)}
+ html[data-world=true] .sectionhead h2{max-width:100%}
+ html[data-world=true] #m-switch{gap:14px}
+ html[data-world=true] #m-switch button{text-align:start}
+ html[dir=rtl] #options{left:-42px;right:auto}
+ html[dir=rtl] #choose.active[aria-expanded=false] span{left:0;right:auto}
+ html[dir=rtl] .controls #pin{margin-right:0;margin-left:auto}
+ html[dir=rtl] .field [data-icon=down]{left:8px}
+}
+@media(max-width:390px){
+ html[data-world=true] #lang svg:last-child{display:none}
+}
