@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<base href="/">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; object-src 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#162c42">
+<script>
+  // Apply the saved palette before loading styles or the destination catalogue.
+  (() => {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem('sayr-theme')); } catch {}
+    const dark = saved === 'dark' || (saved !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<title>Комплекс Ходжа Исоки Вали · Самарканд | Sayr</title><link rel="canonical" href="https://sayrtop.uz/ru/manzil/6445"><link rel="alternate" hreflang="uz" href="https://sayrtop.uz/manzil/6445"><link rel="alternate" hreflang="en" href="https://sayrtop.uz/en/manzil/6445"><link rel="alternate" hreflang="ru" href="https://sayrtop.uz/ru/manzil/6445"><link rel="alternate" hreflang="x-default" href="https://sayrtop.uz/manzil/6445"><meta name="description" content="Samarqand, Самарканд · Познакомьтесь с историей братства Накшбандия. Ведущая к святыне улица тоже носит имя шейха."><meta property="og:type" content="website"><meta property="og:site_name" content="Sayr"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Комплекс Ходжа Исоки Вали · Самарканд | Sayr"><meta property="og:url" content="https://sayrtop.uz/ru/manzil/6445"><meta property="og:description" content="Samarqand, Самарканд · Познакомьтесь с историей братства Накшбандия. Ведущая к святыне улица тоже носит имя шейха."><meta property="og:image" content="https://sayrtop.uz/assets/d/cc-6445-0.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Комплекс Ходжа Исоки Вали","url":"https://sayrtop.uz/ru/manzil/6445","description":"Samarqand, Самарканд · Познакомьтесь с историей братства Накшбандия. Ведущая к святыне улица тоже носит имя шейха.","inLanguage":"ru","image":"https://sayrtop.uz/assets/d/cc-6445-0.jpg","address":{"@type":"PostalAddress","addressCountry":"UZ","addressRegion":"Самарканд","addressLocality":"Samarqand","streetAddress":"Samarqand viloyat, Xo‘ja Isxoq Vali ko‘chasi 2"},"geo":{"@type":"GeoCoordinates","latitude":39.687176,"longitude":66.990676}}</script>
+<link rel="icon" href="assets/mark.svg?crescent" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/d/cc-6445-0.jpg" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=44">
+<script defer src="places.js?v=44"></script>
+<script defer src="registry.js?v=44"></script>
+<script defer src="guide-photos.js?v=44"></script>
+<script>const guideNotes={};</script>
+<script defer src="lang-index.js?v=44"></script>
+<script defer src="languages.js?v=44"></script>
+<script defer src="map-data.js?v=44"></script><script defer src="map.js?v=44"></script>
+
+<script defer src="app.js?v=44"></script>
+<link rel="stylesheet" href="market.css?v=44">
+<link rel="stylesheet" href="languages.css?v=44">
+
+
+</head>
+<body class="place-mode">
+<main>
+<section id="home" class="hero">
+  <button type="button" class="panoramas" id="expandSlide" aria-haspopup="dialog" aria-controls="slideViewer">
+    <img class="scene active" data-src="assets/d/cc-1-0.webp" data-srcset="assets/d/cc-1-0.webp 1280w, assets/h/cc-1-0.webp 1920w" alt="">
+    <span class="expand-hint round" data-icon="expand" aria-hidden="true"></span>
+  </button>
+  <header class="frame">
+    <a class="brand" href="/ru#home"><img src="assets/mark.svg?crescent" alt="" width="46" height="46">Sayr</a>
+    <nav id="nav"></nav>
+    <div class="tools">
+      <div class="language"><button id="lang" aria-expanded="false" aria-controls="languages"></button>
+        <div class="popover" id="languages" hidden>
+          <label class="lang-search"><span id="langSearchIcon"></span><input id="langSearch" dir="auto" type="search" autocomplete="off" spellcheck="false" maxlength="64" aria-controls="languageList"><small id="langCount" dir="ltr" aria-live="polite"></small></label>
+          <button type="button" id="langDownload" dir="ltr" lang="en" hidden></button>
+          <div id="languageList"></div>
+          <button type="button" id="langEmpty" hidden></button>
+        </div>
+      </div>
+      <button type="button" id="theme" aria-label="Tungi rejim" aria-pressed="false"></button>
+      <button id="saved"></button><button id="menu" aria-expanded="false" aria-controls="nav"></button>
+    </div>
+  </header>
+  <div class="lead frame">
+    <div id="siteNotice" role="status" hidden></div><h1>Откройте для себя<em>Узбекистан</em></h1>
+    
+    <form id="search" role="search" autocomplete="off">
+      <div class="loc"><label for="query" data-icon="pin"></label><input id="query" type="search" maxlength="80" aria-controls="suggestions" aria-expanded="false" role="combobox" aria-autocomplete="list" spellcheck="false"></div>
+      <div class="cats"><button id="choose" type="button" aria-controls="options" aria-expanded="false"></button><div class="popover" hidden id="options"></div></div>
+      <button id="submit" type="submit"></button>
+      <div class="popover" id="suggestions" role="listbox" hidden></div>
+    </form>
+    
+  </div>
+  <div class="herofoot frame">
+    <div class="slide-track"><select id="slideSelect"></select>
+      <span id="slideNumber" aria-hidden="true"></span>
+      <div class="linegroup" id="progress" role="group"></div>
+    </div>
+    <div class="controls">
+      <button id="pin"></button>
+      <button id="prev" class="round" data-icon="left"></button>
+      <button id="playSlides" class="round" type="button"></button>
+      <button id="next" class="round" data-icon="right"></button>
+    </div>
+  </div>
+</section>
+<section class="frame block" id="placePage" data-view="place"><nav class="crumbs" aria-label="Навигация"><a href="/ru#home">Sayr</a><span aria-hidden="true">›</span><a href="/ru#destinations">Места</a><span aria-hidden="true">›</span><span>Самарканд</span></nav><article class="place-sheet"><div class="place-layout with-photo"><div class="place-visual"><div class="full-photo" aria-expanded="false"><img class="detailpic" src="/assets/d/cc-6445-0.jpg" alt="Комплекс Ходжа Исоки Вали" width="1280" height="720" style="--source-w:1280px;--source-h:720px" fetchpriority="high"></div></div><div class="detail"><div class="location">Samarqand, Самарканд</div><h1 id="pageTitle">Комплекс Ходжа Исоки Вали</h1><div class="facts"><span>Паломничество</span></div><dl class="place-profile"><div><dt>История и происхождение</dt><dd>Комплекс XIX–XX веков в Богибаланде посвящён Ходже Исхаку Вали, родившемуся в Самарканде в 1505 году.</dd></div><div><dt>Зачем сюда приезжают?</dt><dd>Познакомьтесь с историей братства Накшбандия.</dd></div><div><dt>На что обратить внимание</dt><dd>Ведущая к святыне улица тоже носит имя шейха.</dd></div></dl><p class="address"><span>Samarqand viloyat, Xo‘ja Isxoq Vali ko‘chasi 2</span></p><div class="actions place-actions"><a class="action light" href="https://www.google.com/maps/search/?api=1&amp;query=39.687176%2C66.990676" target="_blank" rel="noopener">На карте</a></div></div></div></article></section>
+<section class="frame block" id="destinations">
+  <div class="sectionhead">
+    <h2 tabindex="-1"></h2>
+    <div class="place-tools">
+      <button class="viewall" id="all"></button>
+      <button id="mapToggle" type="button" aria-pressed="false" aria-controls="placeMap" hidden></button>
+      <button id="popularFilters" type="button" aria-expanded="false" aria-controls="filters resultbar"></button>
+    </div>
+  </div>
+  <div id="filters" hidden>
+    <div class="field"><span data-icon="search"></span><input id="term" type="search" maxlength="80" autocomplete="off"></div>
+    <label class="field"><span data-icon="pin"></span><select id="region"></select><span data-icon="down"></span></label>
+    <label class="field"><span data-icon="map"></span><select id="district"></select><span data-icon="down"></span></label>
+    <label class="field"><span data-icon="compass"></span><select id="type"></select><span data-icon="down"></span></label>
+    <button id="clear"></button>
+  </div>
+  <div id="resultbar" hidden>
+    <p id="total" aria-live="polite"></p>
+    <div class="catalogtools"><button type="button" id="largeOnly" aria-pressed="false"></button><button type="button" id="galleryOnly" aria-pressed="false"></button><button id="catalogInfo"></button><select id="order"></select></div>
+  </div>
+  <div id="placeMap" hidden></div>
+  <div id="grid" class="grid"></div>
+  <div id="pager" role="navigation" hidden></div>
+</section>
+<section class="frame block" id="routes">
+  <div class="sectionhead"><h2 tabindex="-1"></h2></div>
+  <div class="trip-filters">
+    <label class="field"><span data-icon="pin"></span><select id="tripRegion"></select><span data-icon="down"></span></label>
+    <div id="tripLength" role="group">
+      <button data-length="0"></button><button data-length="1"></button><button data-length="2"></button><button data-length="3"></button>
+    </div>
+    <div class="trip-summary"><span id="tripTotal" aria-live="polite"></span><button id="tripReset" hidden></button></div>
+  </div>
+  <div id="journeys"></div>
+  <div id="tripPager" role="navigation" hidden></div>
+</section>
+<section class="frame block" id="tips" aria-labelledby="tipTitle">
+  <div class="tip-side">
+    <h2 id="tipTitle"></h2>
+    <div id="tipTopics" role="group"></div>
+  </div>
+  <div class="tip-answers">
+    <span id="tipStatus" role="status" aria-atomic="true"></span>
+    <div id="faq"></div>
+    <button type="button" id="tipMore" aria-controls="faq" hidden></button>
+  </div>
+</section>
+</main>
+<footer><div class="frame bottom"><div class="flogo"><a class="brand" href="/ru#home"><img src="assets/mark.svg?crescent" alt="" width="42" height="42">Sayr</a><p id="strap"></p></div><nav id="footnav"></nav></div><div class="frame info-links" id="infoLinks"><a href="/ru/yordam">Помощь</a><a href="/ru/maxfiylik">Конфиденциальность</a><a href="/ru/shartlar">Условия использования</a><a href="/suratlar.html">Источники фото</a></div><div class="frame fine"><p id="credit"></p><a href="https://uzbekistan.travel/uz/" target="_blank" rel="noopener" id="source">Uzbekistan Travel</a></div></footer>
+<dialog id="slideViewer" aria-labelledby="viewerTitle">
+  <div class="viewer-stage"><img id="viewerPhoto" alt=""></div>
+  <div class="viewer-tools">
+    <button class="round" type="button" id="viewerPrev" data-icon="left"></button>
+    <span id="viewerTitle" aria-live="polite"></span>
+    <button class="round" type="button" id="viewerNext" data-icon="right"></button>
+    <button class="round" type="button" id="viewerClose" data-icon="close" autofocus></button>
+  </div>
+</dialog>
+<dialog aria-labelledby="modalTitle" id="modal"><div class="dialogbody" id="inside"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>Sayrdan foydalanish uchun JavaScript’ni yoqing.</noscript>
+</body>
+</html>
