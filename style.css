@@ -812,3 +812,18 @@ body.place-mode .hero :is(.panoramas,.lead,.herofoot),body.place-mode :is(#desti
  #placeMap{padding:10px;margin-inline:0}
  #mapSvg{max-height:none}
 }
+/* Region shortcuts: round photos in one scrolling row, as marketplaces show their categories. */
+.region-row{display:flex;gap:clamp(10px,1.4vw,22px);overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 18px;margin:0 0 6px;scrollbar-width:thin}
+.region-chip{flex:0 0 auto;width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;scroll-snap-align:start;text-align:center}
+.region-pic{width:78px;height:78px;border-radius:50%;overflow:hidden;display:block;position:relative;background:#e9e2d4;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s,transform .2s}
+.region-pic img,.region-pic .missing-pattern{width:100%;height:100%;object-fit:cover;display:block}
+.region-chip:hover .region-pic{transform:translateY(-2px)}
+.region-chip[aria-pressed=true] .region-pic{box-shadow:0 0 0 3px #f7c35f}
+.region-chip:focus-visible{outline:none}.region-chip:focus-visible .region-pic{box-shadow:0 0 0 3px currentColor}
+.region-name{font-size:.84rem;line-height:1.2;font-weight:600}
+.region-chip small{font-size:.74rem;opacity:.65;margin-top:-4px}
+.partner-link{color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 14px;border:1px solid #ffffff59;border-radius:999px;white-space:nowrap;margin-right:6px}
+.partner-link:hover{background:#ffffff1f}
+body.place-mode .partner-link{border-color:currentColor}
+@media(max-width:900px){.partner-link{display:none}}
+@media(max-width:560px){.region-chip{width:78px}.region-pic{width:64px;height:64px}.region-name{font-size:.78rem}}

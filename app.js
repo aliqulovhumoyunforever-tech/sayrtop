@@ -695,7 +695,7 @@ function render(){
  for(const a of $$('.brand')){a.href=localPath('/')+'#home';a.dataset.section='home'}
  $('#nav').innerHTML=$('#footnav').innerHTML=nav;
  if(window.document){
-  const info={yordam:'Yordam|Help|Помощь',maxfiylik:'Maxfiylik|Privacy|Конфиденциальность',shartlar:'Foydalanish shartlari|Terms of use|Условия использования',nizolar:'Avvalgi buyurtmalar|Previous orders|Прежние заказы','suratlar.html':'Surat manbalari|Photo credits|Источники фото'};
+  const info={hamkorlik:'Hamkorlar uchun|For partners|Партнёрам',yordam:'Yordam|Help|Помощь',maxfiylik:'Maxfiylik|Privacy|Конфиденциальность',shartlar:'Foydalanish shartlari|Terms of use|Условия использования',nizolar:'Avvalgi buyurtmalar|Previous orders|Прежние заказы','suratlar.html':'Surat manbalari|Photo credits|Источники фото'};
   // Information pages exist in Uzbek, English and Russian. Other languages use the English page.
   const infoPrefix=lang===2?'/ru':lang===1||lang>CYR_UZ?'/en':'';
   for(const a of $$('#infoLinks a')){
@@ -705,6 +705,10 @@ function render(){
    u.pathname=(key==='suratlar.html'?'':infoPrefix)+'/'+key;u.search='';a.href=u.href;
   }
  }
+ // Like a marketplace’s “Become a seller”: a short way in for businesses that want to be listed.
+ const partner=$('#partnerLink');
+ if(partner){partner.textContent=tr('Hamkor bo‘lish|Become a partner|Стать партнёром');partner.href=(lang===2?'/ru':lang===1||lang>CYR_UZ?'/en':'')+'/hamkorlik'}
+ renderRegionRow();
  $('#menu').setAttribute('aria-label',t('menu'));$('#menu').innerHTML=icon('menu',25);
  $('h1').innerHTML=tr('O‘zbekistonni<em>kashf eting</em>|Discover<em>Uzbekistan</em>|Откройте для себя<em>Узбекистан</em>');
  $('#prev').setAttribute('aria-label',tr('Oldingi manzara|Previous view|Предыдущий вид'));
@@ -748,6 +752,21 @@ function heart(id,full=false){
  const on=saved.includes(id);
  return '<button class="'+(full?'action ':'fav ')+'" data-save="'+id+'" aria-pressed="'+on+'" aria-label="'+(on?t('unsave'):t('save'))+' · '+tr(byId(id).name)+'">'+icon('heart',19)+(full?(on?t('savedNow'):t('save')):'')+'</button>';
 }
+// Regions as round shortcuts above the destinations, each with a photo of one of its best-known places.
+function renderRegionRow(){
+ const row=$('#regionRow');if(!row)return;
+ const open=p=>window.sayrEdits?.place?.[p.id]!==null;
+ const items=regions.map((name,i)=>{
+  const list=places.filter(p=>p.region===i&&open(p));
+  if(!list.length)return '';
+  const face=featured.find(p=>p&&p.region===i&&photoCount(p))||list.find(p=>!p.entry&&photoCount(p))||list.find(p=>photoCount(p));
+  const pic=face?'<img alt="" loading="lazy" decoding="async" '+cardSource(face,0,'84px')+'>':'<span class="missing-pattern" aria-hidden="true"></span>';
+  return '<button type="button" class="region-chip" data-region="'+i+'" aria-pressed="'+(region.value===String(i))+'"><span class="region-pic">'+pic+'</span><span class="region-name">'+tr(name)+'</span><small>'+list.length+'</small></button>';
+ });
+ row.setAttribute('aria-label',tr('Hududlar|Regions|Регионы'));
+ row.innerHTML=items.join('');
+}
+function markRegionRow(){for(const b of $$('#regionRow .region-chip'))b.setAttribute('aria-pressed',String(region.value===b.dataset.region))}
 function card(p,note=''){
  // Array.map passes an index as the second argument; only a text note is shown.
  if(typeof note!=='string')note='';
@@ -913,6 +932,7 @@ function ordered(list,q,sort=order.value){
  return result;
 }
 function renderDestinations(){
+ markRegionRow();
  const results=match(term.value,+type.value,+region.value,district.value);
  const filtered=results.filter(p=>(!galleryOnly||photoCount(p)>1)&&(!largeOnly||photoFormat(p)==='large'));
  const sizeFilter=$('#largeOnly');
@@ -1066,6 +1086,12 @@ $('#search').onsubmit=e=>{e.preventDefault();search()};
 function refresh(){current=1;renderDestinations();recordView('destinations')}
 term.oninput=()=>{query.value=term.value;refresh()};
 region.onchange=()=>{renderDistricts(true);refresh()};
+$('#regionRow')?.addEventListener('click',e=>{
+ const b=e.target.closest('.region-chip');if(!b)return;
+ const same=region.value===b.dataset.region;
+ galleryOnly=largeOnly=false;query.value=term.value=district.value='';type.value='0';interest=0;
+ region.value=same?'-1':b.dataset.region;renderDistricts(true);goPlaces(true);
+});
 district.onchange=()=>{
  if(district.value&&+region.value<0){region.value=district.value.split('-')[0];renderDistricts()}
  refresh();
