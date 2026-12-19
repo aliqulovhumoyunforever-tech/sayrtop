@@ -402,7 +402,7 @@ function loadScene(index){
  const img=new Image();
  img.alt='';
  const {frame,position}=heroSlides[index];
- img.style.objectPosition=position;
+ if(frame!=='whole')img.style.objectPosition=position;
  const place=byId(heroSlides[index].id),wide=wideVersion(place,heroSlides[index].photoIndex);
  if(wide){img.sizes='100vw';img.srcset=slideFile(index)+' '+photoSize[shotKey(place,heroSlides[index].photoIndex)][0]+'w, '+wide+' 1920w'}
  img.src=slideFile(index);
@@ -469,7 +469,7 @@ function startSlideshow(){
   viewer.showModal();
   document.body.classList.add('locked');
  };
- $('.scene').style.objectPosition=heroSlides[0].position;
+ if(heroSlides[0].frame!=='whole')$('.scene').style.objectPosition=heroSlides[0].position;
  if(heroSlides[0].frame){
   const first=$('.scene'),layer=document.createElement('span');
   layer.className='scene active '+heroSlides[0].frame;
