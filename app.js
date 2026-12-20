@@ -159,7 +159,7 @@ function imageHeader(p){
   return '<figure class="place-media media-b"><img src="'+photo(p)+'" alt="'+name+'"><figcaption><strong>'+tr('Reyestrdagi surat|Register photo|Фото из реестра')+'</strong><span>'+photoSearch(p)+'</span></figcaption></figure>';
  }
  const expand=tr('Suratni to‘liq ko‘rish|Show full photo|Показать снимок целиком');
- const zoom='<button type="button" data-full-photo aria-label="'+expand+'" aria-expanded="false" class="full-photo"><img src="'+photo(p)+'" alt="'+name+'" style="'+naturalBounds(p)+'" class="detailpic"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></span></button>';
+ const zoom='<button type="button" data-full-photo aria-label="'+expand+'" aria-expanded="false" class="full-photo" style="--fill:url('+photo(p)+')"><img src="'+photo(p)+'" alt="'+name+'" style="'+naturalBounds(p)+'" class="detailpic"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></span></button>';
  if(total===1)return zoom;
  const nav=(step,direction,label)=>'<button data-step="'+step+'" class="photo-step '+direction+'" aria-label="'+label+'">'+icon(direction,22)+'</button>';
  const strip=entries.map((item,j)=>'<button data-shot="'+j+'" aria-pressed="'+(j===0)+'" aria-label="'+photoName(j,total)+'"><img src="'+photo(p,j)+'" alt="" decoding="async"></button>').join('');
@@ -176,6 +176,7 @@ function pickPhoto(g,n){
  img.alt=tr(p.name)+' · '+photoName(j,total);
  const registry=galleryOf(p)[j][0]==='b';
  const zoom=g.querySelector('.full-photo');
+ zoom.style.setProperty('--fill','url('+photo(p,j)+')');
  zoom.classList.toggle('small-photo',registry);
  zoom.setAttribute('aria-disabled',String(registry));
  if(registry){
@@ -760,7 +761,7 @@ function renderRegionRow(){
  const groups=regions.map((name,i)=>({name,i,list:places.filter(p=>p.region===i&&open(p))})).filter(g=>g.list.length).sort((a,b)=>b.list.length-a.list.length||a.i-b.i);
  const items=groups.map(({name,i,list})=>{
   const face=featured.find(p=>p&&p.region===i&&photoCount(p))||list.find(p=>!p.entry&&photoCount(p))||list.find(p=>photoCount(p));
-  const pic=face?'<img alt="" loading="lazy" decoding="async" '+cardSource(face,0,'84px')+'>':'<span class="missing-pattern" aria-hidden="true"></span>';
+  const pic=face?'<img class="fill" alt="" aria-hidden="true" loading="lazy" decoding="async" '+cardSource(face,0,'120px')+'><img alt="" loading="lazy" decoding="async" '+cardSource(face,0,'120px')+'>':'<span class="missing-pattern" aria-hidden="true"></span>';
   return '<button type="button" class="region-chip" data-region="'+i+'" aria-pressed="'+(region.value===String(i))+'"><span class="region-pic">'+pic+'</span><span class="region-name">'+tr(name)+'</span><small>'+list.length+'</small></button>';
  });
  row.setAttribute('aria-label',tr('Hududlar|Regions|Регионы'));
@@ -777,7 +778,9 @@ function card(p,note=''){
  let picture='<span class="missing-pattern" aria-hidden="true"></span>';
  if(total){
   const img='<img alt="" loading="lazy" decoding="async" '+cardSource(p)+' style="'+naturalBounds(p)+'">';
-  picture=format==='register'?'<span class="archive-print">'+img+'</span>':img;
+  // The same picture, blurred, fills the card around the whole photo.
+  const fill='<img class="fill" alt="" aria-hidden="true" loading="lazy" decoding="async" '+cardSource(p)+'>';
+  picture=format==='register'?'<span class="archive-print">'+img+'</span>':format==='compact'?img:fill+img;
  }
  return '<article class="card"><a class="cardface" href="'+cardURL('manzil',p.id).pathname+'" data-photo="'+format+'" data-place="'+p.id+'" title="'+escPhoto(name+' · '+location)+'">'+picture+badge+
   '<span class="cardtext"><strong>'+name+'</strong><span>'+icon('pin',16)+'<span class="card-location">'+(note?note+' · ':'')+location+'</span></span></span></a>'+heart(p.id)+'</article>';

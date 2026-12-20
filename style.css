@@ -68,9 +68,7 @@ img{display:block;object-fit:cover}
 .scene.whole{overflow:hidden;background:#0d2236}
 .whole:before{content:'';position:absolute;inset:-6%;background:var(--landscape) center / cover no-repeat;filter:blur(26px) brightness(.62) saturate(1.15)}
 .whole img,.panoramas>img.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:var(--spot,50% 50%)}
-/* On narrow screens a wide photo would shrink to a thin strip behind the heading: fill the hero instead.
-   The full photo opens with the expand button. */
-@media(max-width:1099px){.whole img,.panoramas>img.scene{object-fit:cover}.scene.whole:before{display:none}}
+
 @media(min-width:1100px){
  .panoramas{--spot:100% 50%}
  /* The photo box is only as wide as the photo, so its left edge can fade into the blurred fill. */
@@ -814,9 +812,10 @@ body.place-mode .hero :is(.panoramas,.lead,.herofoot),body.place-mode :is(#desti
 }
 /* Region shortcuts: round photos in one scrolling row, as marketplaces show their categories. */
 .region-row{display:flex;gap:clamp(10px,1.4vw,22px);overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 18px;margin:0 0 6px;scrollbar-width:thin}
-.region-chip{flex:0 0 auto;width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;scroll-snap-align:start;text-align:center}
-.region-pic{width:78px;height:78px;border-radius:50%;overflow:hidden;display:block;position:relative;background:#e9e2d4;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s,transform .2s}
-.region-pic img,.region-pic .missing-pattern{width:100%;height:100%;object-fit:cover;display:block}
+.region-chip{flex:0 0 auto;width:116px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;scroll-snap-align:start;text-align:center}
+.region-pic{width:112px;height:76px;border-radius:14px;isolation:isolate;overflow:hidden;display:block;position:relative;background:#e9e2d4;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s,transform .2s}
+.region-pic img,.region-pic .missing-pattern{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.region-pic img.fill{object-fit:cover;filter:blur(10px) brightness(.75);transform:scale(1.2);z-index:-1}
 .region-chip:hover .region-pic{transform:translateY(-2px)}
 .region-chip[aria-pressed=true] .region-pic{box-shadow:0 0 0 3px #f7c35f}
 .region-chip:focus-visible{outline:none}.region-chip:focus-visible .region-pic{box-shadow:0 0 0 3px currentColor}
@@ -826,4 +825,17 @@ body.place-mode .hero :is(.panoramas,.lead,.herofoot),body.place-mode :is(#desti
 .partner-link:hover{background:#ffffff1f}
 body.place-mode .partner-link{border-color:currentColor}
 @media(max-width:900px){.partner-link{display:none}}
-@media(max-width:560px){.region-chip{width:78px}.region-pic{width:64px;height:64px}.region-name{font-size:.78rem}}
+@media(max-width:560px){.region-chip{width:96px}.region-pic{width:92px;height:62px}.region-name{font-size:.78rem}}
+
+/* Whole photos everywhere: cards and the place photo never crop; a blurred copy of the same photo fills the rest. */
+.cardface>img:not(.fill){object-fit:contain;object-position:50% 38%}
+.cardface>img.fill{object-fit:cover;filter:blur(18px) brightness(.72) saturate(1.1);transform:scale(1.18);z-index:-3}
+@media(hover:hover){.cardface:hover img.fill{transform:scale(1.18)}.cardface:hover>img:not(.fill){transform:scale(1.03)}}
+.full-photo{isolation:isolate;overflow:hidden}
+.full-photo:before{content:'';position:absolute;inset:-8%;background:var(--fill) center / cover no-repeat;filter:blur(24px) brightness(.6);z-index:-1}
+.full-photo img.detailpic,.place-visual .full-photo img{object-fit:contain;position:relative}
+/* Small previews show the whole photo too, on a dark mat. */
+.monument-links img,.photo-strip img{object-fit:contain;background:#102c3a}
+.region-row{align-items:flex-start}
+/* On phones the whole slide photo sits under the heading, near the top of the hero. */
+@media(max-width:1099px){.panoramas{--spot:50% 16%}}
