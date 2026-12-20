@@ -839,3 +839,6 @@ body.place-mode .partner-link{border-color:currentColor}
 .region-row{align-items:flex-start}
 /* On phones the whole slide photo sits under the heading, near the top of the hero. */
 @media(max-width:1099px){.panoramas{--spot:50% 16%}}
+.route>img:not(.fill){object-fit:contain}
+.route>img.fill{object-fit:cover;filter:blur(18px) brightness(.72);transform:scale(1.18);z-index:-3}
+@media(hover:hover){.route:hover img.fill{transform:scale(1.18)}}

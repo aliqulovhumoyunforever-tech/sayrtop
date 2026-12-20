@@ -568,7 +568,7 @@ function renderRoutes(){
  $('#tripTotal').textContent=count+' '+tr('ta yo‘nalish|'+(count===1?'itinerary':'itineraries')+'|'+ru);
  $('#tripReset').hidden=tripArea===-1&&!tripLength;
  $('#journeys').innerHTML=list.slice(start,start+tripPageSize).map(r=>
-  '<button class="route" data-route="'+r.index+'">'+(photoCount(byId(r.img))?'<img loading="lazy" src="'+photo(byId(r.img))+'" alt="">':'<span class="missing-pattern" aria-hidden="true"></span>')+'<span class="journeytext"><span>'+icon('calendar',16)+tripInfo(r)+'</span><strong>'+tr(r.title)+'</strong></span></button>'
+  '<button class="route" data-route="'+r.index+'">'+(routePhoto(r)?'<img class="fill" aria-hidden="true" loading="lazy" src="'+photo(routePhoto(r))+'" alt=""><img loading="lazy" src="'+photo(routePhoto(r))+'" alt="">':'<span class="missing-pattern" aria-hidden="true"></span>')+'<span class="journeytext"><span>'+icon('calendar',16)+tripInfo(r)+'</span><strong>'+tr(r.title)+'</strong></span></button>'
  ).join('');
  const pager=$('#tripPager');
  pager.hidden=max<2;
@@ -768,6 +768,11 @@ function renderRegionRow(){
  row.innerHTML=items.join('');
 }
 function markRegionRow(){for(const b of $$('#regionRow .region-chip'))b.setAttribute('aria-pressed',String(region.value===b.dataset.region))}
+// A route shows its own photo, or else the first stop on the way that has one.
+function routePhoto(r){
+ const ids=[r.img,...r.days.flatMap(d=>d[0])];
+ return ids.map(byId).find(p=>p&&photoCount(p)&&window.sayrEdits?.place?.[p.id]!==null)||null;
+}
 function card(p,note=''){
  // Array.map passes an index as the second argument; only a text note is shown.
  if(typeof note!=='string')note='';
@@ -1425,7 +1430,7 @@ function showRoute(i){
   const areas=[...new Set(ids.map(id=>tr(regions[byId(id).region])))].join(' → ');
   return '<div class="day"><strong>'+day+' · '+areas+'</strong><p>'+tr(text)+'</p>'+ids.map(id=>row(id)).join('')+'</div>';
  }).join('');
- dialog('route',(photoCount(byId(r.img))?'<img class="detailpic" alt="" src="'+photo(byId(r.img))+'">':'')+'<div class="detail"><div class="location">'+icon('calendar',17)+tripInfo(r)+' · '+t('suggest')+'</div><h2 id="modalTitle">'+tr(r.title)+'</h2>'+itinerary+'<button class="action" data-add="'+i+'">'+icon('heart',18)+t('addAll')+'</button></div>');
+ dialog('route',(routePhoto(r)?'<img class="detailpic" alt="" src="'+photo(routePhoto(r))+'">':'')+'<div class="detail"><div class="location">'+icon('calendar',17)+tripInfo(r)+' · '+t('suggest')+'</div><h2 id="modalTitle">'+tr(r.title)+'</h2>'+itinerary+'<button class="action" data-add="'+i+'">'+icon('heart',18)+t('addAll')+'</button></div>');
 }
 function download(){
  const lines=['Sayr · '+t('plan'),''];
