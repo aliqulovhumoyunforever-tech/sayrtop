@@ -756,9 +756,9 @@ function heart(id,full=false){
 function renderRegionRow(){
  const row=$('#regionRow');if(!row)return;
  const open=p=>window.sayrEdits?.place?.[p.id]!==null;
- const items=regions.map((name,i)=>{
-  const list=places.filter(p=>p.region===i&&open(p));
-  if(!list.length)return '';
+ // Most places first; equal counts keep the usual region order.
+ const groups=regions.map((name,i)=>({name,i,list:places.filter(p=>p.region===i&&open(p))})).filter(g=>g.list.length).sort((a,b)=>b.list.length-a.list.length||a.i-b.i);
+ const items=groups.map(({name,i,list})=>{
   const face=featured.find(p=>p&&p.region===i&&photoCount(p))||list.find(p=>!p.entry&&photoCount(p))||list.find(p=>photoCount(p));
   const pic=face?'<img alt="" loading="lazy" decoding="async" '+cardSource(face,0,'84px')+'>':'<span class="missing-pattern" aria-hidden="true"></span>';
   return '<button type="button" class="region-chip" data-region="'+i+'" aria-pressed="'+(region.value===String(i))+'"><span class="region-pic">'+pic+'</span><span class="region-name">'+tr(name)+'</span><small>'+list.length+'</small></button>';
