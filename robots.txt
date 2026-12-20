@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin
 Disallow: /api/
 Disallow: /auth/
-Sitemap: https://sayron.uz/sitemap.xml
+Sitemap: https://sayrtop.uz/sitemap.xml
