@@ -1,7 +1,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const shapes={
+const shapes={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 3l-1 1m2 7a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21l1-1"/>',
  expand:'<path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/>',
  sliders:'<path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="17" r="2"/>',
@@ -568,7 +568,7 @@ function renderRoutes(){
  $('#tripTotal').textContent=count+' '+tr('ta yo‘nalish|'+(count===1?'itinerary':'itineraries')+'|'+ru);
  $('#tripReset').hidden=tripArea===-1&&!tripLength;
  $('#journeys').innerHTML=list.slice(start,start+tripPageSize).map(r=>
-  '<button class="route" data-route="'+r.index+'">'+goArrow+(routePhoto(r)?'<img class="fill" aria-hidden="true" loading="lazy" src="'+photo(routePhoto(r))+'" alt=""><img loading="lazy" src="'+photo(routePhoto(r))+'" alt="">':'<span class="missing-pattern" aria-hidden="true"></span>')+'<span class="journeytext"><span>'+icon('calendar',16)+tripInfo(r)+'</span><strong>'+tr(r.title)+'</strong></span></button>'
+  '<button class="route" data-route="'+r.index+'">'+(routePhoto(r)?'<img class="fill" aria-hidden="true" loading="lazy" src="'+photo(routePhoto(r))+'" alt=""><img loading="lazy" src="'+photo(routePhoto(r))+'" alt="">':'<span class="missing-pattern" aria-hidden="true"></span>')+'<span class="journeytext"><span>'+icon('calendar',16)+tripInfo(r)+'</span><strong>'+tr(r.title)+'</strong></span></button>'
  ).join('');
  const pager=$('#tripPager');
  pager.hidden=max<2;
@@ -776,19 +776,29 @@ function routePhoto(r){
 }
 const goArrow='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>';
 // The numbers strip under the hero: counts taken from the guide itself.
+// The strip under the hero: what the guide offers, with its real counts.
 function renderStats(){
  const box=$('#stats');if(!box)return;
  const open=places.filter(p=>window.sayrEdits?.place?.[p.id]!==null);
  const photos=open.reduce((n,p)=>n+photoCount(p),0);
- const used=new Set(open.map(p=>p.region)).size;
  const items=[
-  ['#destinations',tr('Manzillar|Places|Места'),open.length,tr('O‘zbekiston bo‘ylab|Across Uzbekistan|По всему Узбекистану')],
-  ['#destinations',tr('Hududlar|Regions|Регионы'),used,tr('Har birida eng mashhur joylar|The best-known places in each|Самые известные места каждого')],
-  ['#routes',tr('Sayohat yo‘nalishlari|Travel routes|Маршруты'),routes.length,tr('1 kundan 3 kungacha|From one to three days|От одного до трёх дней')],
-  ['/suratlar.html',tr('Suratlar|Photos|Фотографии'),photos,tr('Muallif va litsenziyasi bilan|With author and licence|С автором и лицензией')]
+  ['pin','#destinations',open.length+' '+tr('ta manzil|places|мест'),tr('14 hudud bo‘ylab|In 14 regions|В 14 регионах')],
+  ['compass','#routes',routes.length+' '+tr('ta yo‘nalish|routes|маршрутов'),tr('1 kundan 3 kungacha|One to three days|От одного до трёх дней')],
+  ['globe','#home',tr('3 tilda|In 3 languages|На 3 языках'),tr('O‘zbek, ingliz, rus|Uzbek, English, Russian|Узбекский, английский, русский')],
+  ['map','#destinations',tr('Xarita|Map|Карта'),tr('Har bir joy xaritada|Every place on the map|Каждое место на карте')],
+  ['camera','/suratlar.html',photos+' '+tr('ta surat|photos|фото'),tr('Muallif va litsenziyasi bilan|With author and licence|С автором и лицензией')]
  ];
- box.setAttribute('aria-label',tr('Sayr raqamlarda|Sayr in numbers|Sayr в цифрах'));
- box.innerHTML=items.map(([href,label,n,note])=>'<a class="stat" href="'+href+'"><span>'+label+'</span>'+goArrow+'<b>'+n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+'</b><small>'+note+'</small></a>').join('');
+ box.setAttribute('aria-label',tr('Sayr imkoniyatlari|What Sayr offers|Возможности Sayr'));
+ box.innerHTML=items.map(([ic,href,title,note])=>'<a class="feature" href="'+href+'"><span class="feature-icon">'+icon(ic,20)+'</span><span><b>'+title+'</b><small>'+note+'</small></span></a>').join('');
+ $('#eyebrow').textContent=tr('Sayohat qiling. Kashf eting. Eslab qoling.|Travel. Discover. Remember.|Путешествуйте. Открывайте. Запоминайте.');
+ $('#intro').textContent=tr('Tarixiy shaharlar, tog‘lar, ko‘llar va ziyoratgohlar: 14 hudud bo‘yicha joylar, yo‘nalishlar va maslahatlar bir joyda.|Historic cities, mountains, lakes and shrines: places, routes and tips for all 14 regions in one guide.|Исторические города, горы, озёра и святыни: места, маршруты и советы по 14 регионам в одном путеводителе.');
+ const tab=$('#tabbar');
+ if(tab){
+  const links=[['home','#home',tr('Bosh sahifa|Home|Главная')],['search','#destinations',tr('Manzillar|Places|Места')],['compass','#routes',tr('Yo‘nalishlar|Routes|Маршруты')],['heart','#saved-tab',tr('Saqlanganlar|Saved|Сохранённые')]];
+  tab.setAttribute('aria-label',tr('Asosiy bo‘limlar|Main sections|Основные разделы'));
+  tab.innerHTML=links.map(([ic,href,label])=>'<a href="'+href+'">'+icon(ic,20)+'<span>'+label+'</span></a>').join('');
+  tab.onclick=e=>{const a=e.target.closest&&e.target.closest('a');if(a&&a.getAttribute('href')==='#saved-tab'){e.preventDefault();$('#saved').click()}};
+ }
 }
 function card(p,note=''){
  // Array.map passes an index as the second argument; only a text note is shown.
