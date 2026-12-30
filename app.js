@@ -568,7 +568,7 @@ function renderRoutes(){
  $('#tripTotal').textContent=count+' '+tr('ta yo‘nalish|'+(count===1?'itinerary':'itineraries')+'|'+ru);
  $('#tripReset').hidden=tripArea===-1&&!tripLength;
  $('#journeys').innerHTML=list.slice(start,start+tripPageSize).map(r=>
-  '<button class="route" data-route="'+r.index+'">'+(routePhoto(r)?'<img class="fill" aria-hidden="true" loading="lazy" src="'+photo(routePhoto(r))+'" alt=""><img loading="lazy" src="'+photo(routePhoto(r))+'" alt="">':'<span class="missing-pattern" aria-hidden="true"></span>')+'<span class="journeytext"><span>'+icon('calendar',16)+tripInfo(r)+'</span><strong>'+tr(r.title)+'</strong></span></button>'
+  '<button class="route" data-route="'+r.index+'">'+goArrow+(routePhoto(r)?'<img class="fill" aria-hidden="true" loading="lazy" src="'+photo(routePhoto(r))+'" alt=""><img loading="lazy" src="'+photo(routePhoto(r))+'" alt="">':'<span class="missing-pattern" aria-hidden="true"></span>')+'<span class="journeytext"><span>'+icon('calendar',16)+tripInfo(r)+'</span><strong>'+tr(r.title)+'</strong></span></button>'
  ).join('');
  const pager=$('#tripPager');
  pager.hidden=max<2;
@@ -710,6 +710,7 @@ function render(){
  const partner=$('#partnerLink');
  if(partner){partner.textContent=tr('Hamkor bo‘lish|Become a partner|Стать партнёром');partner.href=(lang===2?'/ru':lang===1||lang>CYR_UZ?'/en':'')+'/hamkorlik'}
  renderRegionRow();
+ renderStats();
  $('#menu').setAttribute('aria-label',t('menu'));$('#menu').innerHTML=icon('menu',25);
  $('h1').innerHTML=tr('O‘zbekistonni<em>kashf eting</em>|Discover<em>Uzbekistan</em>|Откройте для себя<em>Узбекистан</em>');
  $('#prev').setAttribute('aria-label',tr('Oldingi manzara|Previous view|Предыдущий вид'));
@@ -772,6 +773,22 @@ function markRegionRow(){for(const b of $$('#regionRow .region-chip'))b.setAttri
 function routePhoto(r){
  const ids=[r.img,...r.days.flatMap(d=>d[0])];
  return ids.map(byId).find(p=>p&&photoCount(p)&&window.sayrEdits?.place?.[p.id]!==null)||null;
+}
+const goArrow='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>';
+// The numbers strip under the hero: counts taken from the guide itself.
+function renderStats(){
+ const box=$('#stats');if(!box)return;
+ const open=places.filter(p=>window.sayrEdits?.place?.[p.id]!==null);
+ const photos=open.reduce((n,p)=>n+photoCount(p),0);
+ const used=new Set(open.map(p=>p.region)).size;
+ const items=[
+  ['#destinations',tr('Manzillar|Places|Места'),open.length,tr('O‘zbekiston bo‘ylab|Across Uzbekistan|По всему Узбекистану')],
+  ['#destinations',tr('Hududlar|Regions|Регионы'),used,tr('Har birida eng mashhur joylar|The best-known places in each|Самые известные места каждого')],
+  ['#routes',tr('Sayohat yo‘nalishlari|Travel routes|Маршруты'),routes.length,tr('1 kundan 3 kungacha|From one to three days|От одного до трёх дней')],
+  ['/suratlar.html',tr('Suratlar|Photos|Фотографии'),photos,tr('Muallif va litsenziyasi bilan|With author and licence|С автором и лицензией')]
+ ];
+ box.setAttribute('aria-label',tr('Sayr raqamlarda|Sayr in numbers|Sayr в цифрах'));
+ box.innerHTML=items.map(([href,label,n,note])=>'<a class="stat" href="'+href+'"><span>'+label+'</span>'+goArrow+'<b>'+n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+'</b><small>'+note+'</small></a>').join('');
 }
 function card(p,note=''){
  // Array.map passes an index as the second argument; only a text note is shown.
