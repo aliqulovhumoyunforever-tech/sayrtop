@@ -934,3 +934,31 @@ input,select,.field{border-radius:14px}
 footer{background:var(--ink-card);width:min(calc(100% - 28px),1560px);margin-inline:auto;border-radius:var(--panel) var(--panel) 0 0}
 footer .brand img,header .brand img{filter:none}
 :root[data-theme=dark] .stat:not(:first-child) .go{background:#f6f1e4;color:#1d1d1f}
+/* A more compact hero: lower panel, smaller heading, search and menu. */
+.hero{min-height:clamp(430px,33vw,560px)}
+h1{font-size:clamp(2.7rem,4.3vw,4.6rem)}
+:lang(ru) h1{font-size:clamp(2.4rem,3.7vw,4rem)}
+.lead{padding:24px 0 26px}
+#search{min-height:58px;padding:6px;margin-top:clamp(20px,1.9vw,32px);width:min(600px,58%)}
+#submit{height:46px;padding-inline:22px}
+header{height:clamp(68px,5vw,84px)}
+@media(min-width:961px){#nav a{padding:9px 17px;font-size:.92rem}}
+.brand{font-size:1.8rem}.brand img{width:40px;height:40px}
+.partner-link{padding:7px 13px;font-size:.88rem}
+#theme{width:40px;height:40px}
+.round{width:40px;height:40px}
+.herofoot{padding-bottom:clamp(18px,1.6vw,28px)}
+.stat{min-height:116px;padding:18px 20px}.stat b{font-size:clamp(1.8rem,2.2vw,2.3rem);margin-top:12px}
+@media(max-width:960px){.hero{min-height:500px}#search{width:100%}}
+h2{font-size:clamp(1.7rem,2.2vw,2.4rem)}
+.stat small{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:900px){.stat>span:first-child{padding-right:44px;font-size:.88rem}.stat small{font-size:.72rem;line-height:1.3}}
+/* Hero photo fills the whole panel, with no darkening layer or blurred band over it. */
+.whole img,.panoramas>img.scene{left:0;right:0;width:100%;max-width:none;object-fit:cover;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
+.scene.whole:before,.panoramas:after{display:none}
+.lead h1{text-shadow:0 2px 14px #0000008c}
+#pin,#slideNumber{text-shadow:0 1px 8px #000000b3}
+/* With no darkening layer, the controls on the photo get their own dark glass so they stay readable. */
+.hero #theme,.hero #saved,.hero .partner-link,.hero #lang,.hero .round,.hero #menu{background:#0000005c;border-color:#ffffff73}
+.hero #lang{border-radius:999px;padding:0 12px}
+.slide-track,#pin{background:#00000059;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
